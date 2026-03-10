@@ -1,34 +1,44 @@
 const Services = () => {
   const services = [
     {
-      title: 'Web Development',
-      description: 'Custom websites and web applications built with modern technologies',
-      technologies: ['React', 'Next.js', 'Vue.js', 'Node.js', 'PHP'],
-      engagement: 'Hourly & Project-based'
+      icon: '🌐',
+      title: 'Web Application Development',
+      description: 'We design and develop secure, scalable, and high-performance web applications tailored to your business goals—from dashboards to enterprise platforms.'
     },
     {
+      icon: '📱',
       title: 'Mobile App Development',
-      description: 'Native and cross-platform mobile applications for iOS and Android',
-      technologies: ['React Native', 'Flutter', 'Swift', 'Kotlin'],
-      engagement: 'Hourly & Project-based'
+      description: 'Custom Android and iOS mobile applications built for usability, speed, and long-term scalability.'
     },
     {
+      icon: '🧩',
+      title: 'Product Development (SaaS & Custom Products)',
+      description: 'End-to-end product development services to turn ideas into market-ready software. We support MVPs, SaaS platforms, and long-term product evolution.'
+    },
+    {
+      icon: '⚙️',
       title: 'Backend & API Development',
-      description: 'Robust server-side solutions and RESTful APIs for your applications',
-      technologies: ['Node.js', 'Python', '.NET', 'Java', 'PostgreSQL', 'MongoDB'],
-      engagement: 'Hourly & Project-based'
+      description: 'Powerful backend systems and APIs that ensure smooth communication between applications, high performance, and secure data handling.'
     },
     {
-      title: 'UI/UX Design',
-      description: 'User-centered design solutions that enhance user experience',
-      technologies: ['Figma', 'Adobe XD', 'Sketch', 'Prototyping'],
-      engagement: 'Hourly & Project-based'
+      icon: '☁️',
+      title: 'Cloud & Deployment Solutions',
+      description: 'Cloud-ready architecture, deployment, and scaling solutions to keep your applications reliable, secure, and cost-optimized.'
     },
     {
-      title: 'Website Maintenance',
-      description: 'Ongoing support, updates, and optimization for existing websites',
-      technologies: ['WordPress', 'Custom CMS', 'Performance Optimization'],
-      engagement: 'Hourly & Retainer'
+      icon: '🤝',
+      title: 'IT Outsourcing & Dedicated Teams',
+      description: 'Scale your team with skilled developers, designers, and QA engineers on a full-time, part-time, or project basis. Our remote outsourcing model reduces costs while maintaining high-quality delivery and transparent communication.'
+    },
+    {
+      icon: '🔐',
+      title: 'Maintenance & Support',
+      description: 'Continuous monitoring, bug fixes, performance improvements, and feature enhancements to keep your systems stable and up to date.'
+    },
+    {
+      icon: '🧠',
+      title: 'IT Consulting & System Design',
+      description: 'Expert guidance on architecture, technology selection, product strategy, and system optimization for long-term success.'
     }
   ];
 
@@ -36,34 +46,17 @@ const Services = () => {
     <section id="services" className="services section">
       <div className="container">
         <div className="section-header">
-          <h2>Our Services</h2>
+          <h2>🚀 Our Services</h2>
           <p className="section-subtitle">Comprehensive IT services tailored to your needs</p>
         </div>
         <div className="services-grid">
           {services.map((service, index) => (
             <div key={index} className="service-card">
               <div className="service-icon">
-                {index === 0 && '💻'}
-                {index === 1 && '📱'}
-                {index === 2 && '⚙️'}
-                {index === 3 && '🎨'}
-                {index === 4 && '🔧'}
+                {service.icon}
               </div>
               <h3>{service.title}</h3>
               <p className="service-description">{service.description}</p>
-              <div className="service-details">
-                <div className="service-tech">
-                  <strong>Technologies We Work With:</strong>
-                  <div className="tech-tags">
-                    {service.technologies.map((tech, i) => (
-                      <span key={i} className="tech-tag">{tech}</span>
-                    ))}
-                  </div>
-                </div>
-                <div className="service-engagement">
-                  <strong>Engagement:</strong> {service.engagement}
-                </div>
-              </div>
             </div>
           ))}
         </div>

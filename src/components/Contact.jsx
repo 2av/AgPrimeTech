@@ -7,6 +7,7 @@ const Contact = () => {
     phone: '',
     project: ''
   });
+  const [showPopup, setShowPopup] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -17,22 +18,74 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log('Form submitted:', formData);
-    alert('Thank you for your message! We will get back to you soon.');
+    
+    // Create submission data with timestamp
+    const submissionData = {
+      ...formData,
+      timestamp: new Date().toISOString(),
+      id: Date.now()
+    };
+
+    // Get existing submissions from localStorage
+    const existingSubmissions = JSON.parse(localStorage.getItem('contactSubmissions') || '[]');
+    existingSubmissions.push(submissionData);
+    
+    // Prepare all submissions data in JSON format matching src/data/contacts.json structure
+    const contactsData = {
+      totalSubmissions: existingSubmissions.length,
+      lastUpdated: new Date().toISOString(),
+      submissions: existingSubmissions
+    };
+    
+    // Save to localStorage in JSON format (matching contacts.json structure)
+    localStorage.setItem('contactSubmissions', JSON.stringify(existingSubmissions));
+    localStorage.setItem('contactsData', JSON.stringify(contactsData));
+    
+    // Log the JSON data to console for verification
+    console.log('Form submission saved:', JSON.stringify(contactsData, null, 2));
+    console.log('Data structure matches src/data/contacts.json format');
+    console.log('Access data via: localStorage.getItem("contactsData")');
+
+    // Show confirmation popup
+    setShowPopup(true);
+    
+    // Reset form
     setFormData({ name: '', email: '', phone: '', project: '' });
   };
 
+  const closePopup = () => {
+    setShowPopup(false);
+  };
+
   return (
-    <section id="contact" className="contact section">
-      <div className="container">
-        <div className="section-header">
-          <h2>Get In Touch</h2>
-          <p className="section-subtitle">Include contact form and information</p>
+    <>
+      {showPopup && (
+        <div className="popup-overlay" onClick={closePopup}>
+          <div className="popup-content" onClick={(e) => e.stopPropagation()}>
+            <div className="popup-header">
+              <div className="popup-icon">✓</div>
+              <h3>Thank You!</h3>
+            </div>
+            <div className="popup-body">
+              <p>Your message has been submitted successfully.</p>
+              <p>We will get back to you soon!</p>
+              <p className="popup-note">Your submission has been saved in JSON format.</p>
+            </div>
+            <button className="btn btn-primary" onClick={closePopup}>
+              Close
+            </button>
+          </div>
         </div>
-        <div className="contact-content">
-          <div className="contact-form-wrapper">
-            <form className="contact-form" onSubmit={handleSubmit}>
+      )}
+      <section id="contact" className="contact section">
+        <div className="container">
+          <div className="section-header">
+            <h2>Get In Touch</h2>
+            <p className="section-subtitle">Include contact form and information</p>
+          </div>
+          <div className="contact-content">
+            <div className="contact-form-wrapper">
+              <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-row">
                 <div className="form-group">
                   <label htmlFor="name">Name *</label>
@@ -92,7 +145,7 @@ const Contact = () => {
             </div>
             <div className="info-item">
               <span className="info-icon">📱</span>
-              <a href="tel:+1234567890">+123-456-7890</a>
+              <a href="tel:+918127196328">+91 8127196328</a>
             </div>
             
             <div className="social-links">
@@ -112,10 +165,11 @@ const Contact = () => {
                 </svg>
               </a>
             </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 };
 

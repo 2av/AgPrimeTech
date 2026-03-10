@@ -2,27 +2,23 @@ const Technologies = () => {
   const technologyCategories = [
     {
       category: 'Frontend',
-      technologies: ['React', 'Next.js', 'Vue.js', 'Angular', 'HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'Bootstrap']
+      technologies: ['React', 'Next.js',  'HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'Bootstrap']
     },
     {
       category: 'Backend',
-      technologies: ['Node.js', 'Python', '.NET Core', 'Java', 'PHP', 'Express.js', 'Django', 'Flask', 'Spring Boot']
+      technologies: ['Node.js', '.NET Core', 'PHP']
     },
     {
       category: 'Mobile',
-      technologies: ['React Native', 'Flutter', 'Swift', 'Kotlin', 'iOS', 'Android', 'Xamarin']
+      technologies: ['React Native', 'Flutter']
     },
     {
       category: 'Database',
-      technologies: ['PostgreSQL', 'MongoDB', 'MySQL', 'SQL Server', 'Firebase', 'Redis', 'Oracle']
+      technologies: ['PostgreSQL', 'MongoDB', 'MySQL', 'SQL Server']
     },
     {
       category: 'Cloud & DevOps',
       technologies: ['AWS', 'Azure', 'Google Cloud', 'Docker', 'Kubernetes', 'CI/CD', 'Git', 'GitHub Actions']
-    },
-    {
-      category: 'Design & Tools',
-      technologies: ['Figma', 'Adobe XD', 'Sketch', 'Photoshop', 'Illustrator', 'Prototyping', 'UI/UX Design']
     }
   ];
 

@@ -31,8 +31,8 @@ const Hero = () => {
           <div className="hero-visual">
             <div className="hero-placeholder">
               <div className="floating-card card-1">
-                <div className="card-icon">💻</div>
-                <div className="card-text">Web Development</div>
+                <div className="card-icon">🌐</div>
+                <div className="card-text">Web Apps</div>
               </div>
               <div className="floating-card card-2">
                 <div className="card-icon">📱</div>
@@ -40,7 +40,27 @@ const Hero = () => {
               </div>
               <div className="floating-card card-3">
                 <div className="card-icon">⚙️</div>
-                <div className="card-text">Backend Services</div>
+                <div className="card-text">Backend & API</div>
+              </div>
+              <div className="floating-card card-4">
+                <div className="card-icon">☁️</div>
+                <div className="card-text">Cloud Solutions</div>
+              </div>
+              <div className="floating-card card-5">
+                <div className="card-icon">🧩</div>
+                <div className="card-text">SaaS Products</div>
+              </div>
+              <div className="floating-card card-6">
+                <div className="card-icon">🔐</div>
+                <div className="card-text">Support</div>
+              </div>
+              <div className="floating-card card-7">
+                <div className="card-icon">🧠</div>
+                <div className="card-text">Consulting</div>
+              </div>
+              <div className="floating-card card-8">
+                <div className="card-icon">🤝</div>
+                <div className="card-text">Outsourcing</div>
               </div>
             </div>
           </div>

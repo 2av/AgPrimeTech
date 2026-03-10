@@ -20,8 +20,8 @@ const Header = () => {
           <div className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
             <a href="#about" onClick={() => scrollToSection('about')}>About Us</a>
             <a href="#services" onClick={() => scrollToSection('services')}>Services</a>
-            <a href="#technologies" onClick={() => scrollToSection('technologies')}>Technologies</a>
-            <a href="#projects" onClick={() => scrollToSection('projects')}>Projects</a>
+            {/* <a href="#technologies" onClick={() => scrollToSection('technologies')}>Technologies</a> */}
+            <a href="#products" onClick={() => scrollToSection('products')}>Products</a>
             <a href="#contact" onClick={() => scrollToSection('contact')}>Contact</a>
             <button className="btn btn-primary" onClick={() => scrollToSection('contact')}>
               Request a Quote

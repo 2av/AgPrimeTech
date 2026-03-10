@@ -6,6 +6,28 @@ const About = () => {
           <h2>About Us</h2>
           <p className="section-subtitle">Learn more about AG Prime Tech</p>
         </div>
+        <div className="about-features">
+          <div className="feature-card">
+            <div className="feature-icon">🌐</div>
+            <h4>Remote-First</h4>
+            <p>Fully distributed team working from anywhere</p>
+          </div>
+          <div className="feature-card">
+            <div className="feature-icon">💰</div>
+            <h4>Cost-Effective</h4>
+            <p>Flexible pricing models to fit your budget</p>
+          </div>
+          <div className="feature-card">
+            <div className="feature-icon">⚡</div>
+            <h4>Fast Delivery</h4>
+            <p>Quick turnaround times without compromising quality</p>
+          </div>
+          <div className="feature-card">
+            <div className="feature-icon">🤝</div>
+            <h4>Flexible Engagement</h4>
+            <p>Hourly or project-based contracts available</p>
+          </div>
+        </div>
         <div className="about-content">
           <div className="about-text">
             <h3>Who We Are</h3>
@@ -27,29 +49,6 @@ const About = () => {
               To become a trusted partner for businesses seeking reliable IT 
               services, known for our expertise, flexibility, and commitment to excellence.
             </p>
-           
-          </div>
-          <div className="about-features">
-            <div className="feature-card">
-              <div className="feature-icon">🌐</div>
-              <h4>Remote-First</h4>
-              <p>Fully distributed team working from anywhere</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">💰</div>
-              <h4>Cost-Effective</h4>
-              <p>Flexible pricing models to fit your budget</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">⚡</div>
-              <h4>Fast Delivery</h4>
-              <p>Quick turnaround times without compromising quality</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon">🤝</div>
-              <h4>Flexible Engagement</h4>
-              <p>Hourly or project-based contracts available</p>
-            </div>
           </div>
         </div>
       </div>

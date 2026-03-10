@@ -1,92 +1,145 @@
+import { useRef } from 'react';
+
 const Projects = () => {
-  const projects = [
+  const products = [
     {
-      title: 'E-Commerce Platform',
-      description: 'A full-stack e-commerce solution with modern UI and robust backend infrastructure',
-      technologies: ['React', 'Node.js', 'MongoDB', 'Stripe API'],
-      category: 'Web Development',
-      highlights: ['Payment Integration', 'Admin Dashboard', 'Real-time Inventory']
+      title: 'Task Flow',
+      icon: '📋',
+      description: 'Streamlined task management solution for efficient workflow and productivity'
     },
     {
-      title: 'Mobile Banking App',
-      description: 'Secure mobile banking application with biometric authentication and transaction management',
-      technologies: ['React Native', 'Firebase', 'Node.js', 'PostgreSQL'],
-      category: 'Mobile Development',
-      highlights: ['Biometric Auth', 'Transaction History', 'Push Notifications']
+      title: 'Gas Management',
+      icon: '⛽',
+      description: 'Comprehensive gas management system for tracking, inventory, and operations'
     },
     {
-      title: 'Healthcare Management System',
-      description: 'Comprehensive healthcare management platform for clinics and patient records',
-      technologies: ['.NET Core', 'SQL Server', 'React', 'Azure'],
-      category: 'Enterprise Solution',
-      highlights: ['Patient Records', 'Appointment Scheduling', 'HIPAA Compliant']
+      title: 'Car Booking',
+      icon: '🚗',
+      description: 'Easy-to-use car booking platform for seamless vehicle reservation and management'
     },
     {
-      title: 'SaaS Dashboard',
-      description: 'Analytics dashboard with real-time data visualization and reporting features',
-      technologies: ['Vue.js', 'Python', 'PostgreSQL', 'Chart.js'],
-      category: 'Web Development',
-      highlights: ['Real-time Analytics', 'Custom Reports', 'Data Export']
-    },
-    {
-      title: 'Food Delivery App',
-      description: 'On-demand food delivery application with real-time tracking and order management',
-      technologies: ['Flutter', 'Firebase', 'Node.js', 'MongoDB'],
-      category: 'Mobile Development',
-      highlights: ['Real-time Tracking', 'Order Management', 'Payment Gateway']
-    },
-    {
-      title: 'Learning Management System',
-      description: 'Educational platform for online courses with video streaming and assessments',
-      technologies: ['Next.js', 'Node.js', 'PostgreSQL', 'AWS S3'],
-      category: 'Web Development',
-      highlights: ['Video Streaming', 'Course Management', 'Progress Tracking']
+      title: 'Ayodhyakashi Yatra',
+      icon: '🕉️',
+      description: 'Spiritual journey management platform for pilgrimage planning and booking'
     }
   ];
 
+  const clients = [
+    {
+      name: 'Vakoseals',
+      icon: '🏢',
+      description: 'Trusted partner delivering quality solutions'
+    },
+    {
+      name: 'Priyanka Gas Management',
+      icon: '⛽',
+      description: 'Reliable gas management services and solutions'
+    },
+    {
+      name: 'Miniwebsite',
+      icon: '🌐',
+      description: 'Professional web solutions and digital presence'
+    }
+  ];
+
+  const productsScrollRef = useRef(null);
+  const clientsScrollRef = useRef(null);
+
+  const scrollCarousel = (ref, direction) => {
+    const container = ref.current;
+    if (container) {
+      const firstCard = container.querySelector('.project-card');
+      if (firstCard) {
+        const cardWidth = firstCard.offsetWidth;
+        const gap = 30;
+        const scrollAmount = (cardWidth + gap) * 3; // Scroll 3 cards at a time
+        
+        container.scrollBy({
+          left: direction === 'left' ? -scrollAmount : scrollAmount,
+          behavior: 'smooth'
+        });
+      }
+    }
+  };
+
   return (
-    <section id="projects" className="projects section">
+    <section id="products" className="projects section">
       <div className="container">
         <div className="section-header">
-          <h2>Our Projects</h2>
-          <p className="section-subtitle">Sample projects showcasing our expertise and capabilities</p>
+          <h2>Our Products</h2>
+          <p className="section-subtitle">Innovative solutions we've developed</p>
         </div>
-        <div className="projects-grid">
-          {projects.map((project, index) => (
-            <div key={index} className="project-card">
-              <div className="project-header">
-                <span className="project-category">{project.category}</span>
-                <div className="project-icon">
-                  {index === 0 && '🛒'}
-                  {index === 1 && '🏦'}
-                  {index === 2 && '🏥'}
-                  {index === 3 && '📊'}
-                  {index === 4 && '🍔'}
-                  {index === 5 && '📚'}
+        <div className="carousel-wrapper">
+          {products.length > 3 && (
+            <button 
+              className="carousel-btn carousel-btn-left" 
+              onClick={() => scrollCarousel(productsScrollRef, 'left')}
+              aria-label="Previous products"
+            >
+              ‹
+            </button>
+          )}
+          <div className="projects-grid" ref={productsScrollRef}>
+            {products.map((product, index) => (
+              <div key={index} className="project-card">
+                <div className="project-header">
+                  <div className="project-icon">
+                    {product.icon}
+                  </div>
                 </div>
+                <h3>{product.title}</h3>
+                <p className="project-description">{product.description}</p>
               </div>
-              <h3>{project.title}</h3>
-              <p className="project-description">{project.description}</p>
-              <div className="project-technologies">
-                <strong>Technologies We Work With:</strong>
-                <div className="tech-tags">
-                  {project.technologies.map((tech, i) => (
-                    <span key={i} className="tech-tag">{tech}</span>
-                  ))}
-                </div>
-              </div>
-              <div className="project-highlights">
-                <strong>Key Features:</strong>
-                <ul>
-                  {project.highlights.map((highlight, i) => (
-                    <li key={i}>{highlight}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
+          {products.length > 3 && (
+            <button 
+              className="carousel-btn carousel-btn-right" 
+              onClick={() => scrollCarousel(productsScrollRef, 'right')}
+              aria-label="Next products"
+            >
+              ›
+            </button>
+          )}
         </div>
-        
+
+        <div className="section-header" style={{ marginTop: '80px' }}>
+          <h2>Our Clients</h2>
+          <p className="section-subtitle">Trusted partners we work with</p>
+        </div>
+        <div className="carousel-wrapper">
+          {clients.length > 3 && (
+            <button 
+              className="carousel-btn carousel-btn-left" 
+              onClick={() => scrollCarousel(clientsScrollRef, 'left')}
+              aria-label="Previous clients"
+            >
+              ‹
+            </button>
+          )}
+          <div className="projects-grid" ref={clientsScrollRef}>
+            {clients.map((client, index) => (
+              <div key={index} className="project-card">
+                <div className="project-header">
+                  <div className="project-icon">
+                    {client.icon}
+                  </div>
+                </div>
+                <h3>{client.name}</h3>
+                <p className="project-description">{client.description}</p>
+              </div>
+            ))}
+          </div>
+          {clients.length > 3 && (
+            <button 
+              className="carousel-btn carousel-btn-right" 
+              onClick={() => scrollCarousel(clientsScrollRef, 'right')}
+              aria-label="Next clients"
+            >
+              ›
+            </button>
+          )}
+        </div>
       </div>
     </section>
   );
